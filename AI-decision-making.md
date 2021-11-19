@@ -13,9 +13,9 @@ All of those build decisions are a bit randomized with a possibility of 1/3 that
 
 ## Usual priorisation
 1. Clear a circle with a radius of 30 around the own base from all enemy units.
-2. Conquer the near resource points (behind the own base and in the middle, in that order).
+2. Conquer the near resource points (behind the own base and in the middle, in that order). But before just walking towards that point, kill the enemy units on it first.
 3. Clear the danger zone (everything in front of the enemies base) from all enemy units.
-4. Conquer the resource points behind the enemy base.
+4. Conquer the resource points behind the enemy base. But before just walking towards that point, kill the enemy units on it first.
 5. Attack the enemy base.
 
 ## Special case: At the beginning of the game
