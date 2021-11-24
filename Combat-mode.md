@@ -1,0 +1,11 @@
+This article explain the way of a combat command and the routes it may take until it takes damage.
+
+# How combat mode works
+A unit receives its orders by one of the two controllers. Either the PlayerInputController or the AIController, depending on whichs side it is on. There are basicly just two different commands a unit can get. Either it receives a destination to walk towards or an enemy to attack. In both cases the NavMeshAgent that is attached to the unit will be issued to walk towards that position. The difference is made by a small boolean value called "isInCombat". Per default the variable is set to false, so the unit will simply walk towards a given destination (given by the variable "destPoint". But if an attack command is issued (or the unit is attacked) this will switch to true. At that moment the units behaviour will change. It will no longer take its destination coordinates from "destPoint". Instead it will look if there is an enemy reference set and will start walking towards that enemy.
+This means that a single boolean value determines what the unit does at a given moment.
+
+# From command to damage
+So, if an attack command was issued the unit is set into combat mode and has the reference of an enemy unit attached to it. It will then start walking towards that unit until the distance between the two is smaller than the units range. It will then call the TakeDamage() method of the unit that was set as an enemy. This will cause that unit to take damage.
+Also dealing damage might set that other unit into combat mode. If a unit takes damage and was inactive until now (not in combat and not moving) it will be set into combat mode as well and receives the attacker as enemy. From then on the cycle repeats until one unit killed its enemy.
+The winner will then not just stop fighting. It will instead look for another unit in its perimeter (perimeter is 20 for every unit). The two methods OnTriggerEnter() and OnTriggerExit() inside the Units code manage a list of nearby enemies. So after destroying its enemy a unit will take a look into that list and it will attack the nearest unit that is safed inside that list. 
+Only if there are no more units inside that list, the unit will stop and will set itself to be inactive. The value isInCombat will be set to false and the enemy reference to null.
